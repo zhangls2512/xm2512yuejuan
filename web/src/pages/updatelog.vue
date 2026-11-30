@@ -2,6 +2,16 @@
 document.title = '智能阅卷系统 - 更新日志'
 const data = [
   {
+    versionNumber: '1.6.17',
+    releaseDate: '2026-11-30',
+    logs: [
+      {
+        type: 'U',
+        content: '答题卡制作工具全局配置新增颜色'
+      }
+    ]
+  },
+  {
     versionNumber: '1.6.16',
     releaseDate: '2026-11-26',
     logs: [

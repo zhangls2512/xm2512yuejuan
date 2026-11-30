@@ -6,6 +6,7 @@ const sheet = ref({
     title: '标题',
     paperType: 'a4',
     columnCount: 1,
+    color: 'black',
     info: ['姓名', '班级', '考场/座位号'],
     optionBorderType: 'open',
     optionDirection: 'row',
@@ -215,7 +216,8 @@ function getCommands(pageheight, pagewidth) {
           type: 'line',
           x: cursorx + textwidth,
           y: basey + rowheight * i + subtitlefontsize,
-          w: linemaxwidth - textwidth - cursorx
+          w: linemaxwidth - textwidth - cursorx,
+          color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
         })
       }
       addItem({
@@ -223,7 +225,8 @@ function getCommands(pageheight, pagewidth) {
         x: basex,
         y: cursory,
         w: rectwidth,
-        h: rectwidth
+        h: rectwidth,
+        color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
       })
       addItem({
         type: 'text',
@@ -231,7 +234,7 @@ function getCommands(pageheight, pagewidth) {
         x: basex + 1 + (rectwidth - 2 - getTextWidth('贴二', subtitlefontsize)) / 2,
         y: cursory + 1 + (rectwidth - 2 - subtitlefontsize * 2 - textrowgap) / 2,
         size: subtitlefontsize,
-        color: '#5C5C5C'
+        color: sheetconfig.meta.color == 'red' ? '#FF00FF' : '#5C5C5C'
       })
       addItem({
         type: 'text',
@@ -239,7 +242,7 @@ function getCommands(pageheight, pagewidth) {
         x: basex + 1 + (rectwidth - 2 - getTextWidth('维码区', subtitlefontsize)) / 2,
         y: cursory + 1 + (rectwidth - 2 - subtitlefontsize * 2 - textrowgap) / 2 + textrowgap + subtitlefontsize,
         size: subtitlefontsize,
-        color: '#5C5C5C'
+        color: sheetconfig.meta.color == 'red' ? '#FF00FF' : '#5C5C5C'
       })
       cursory += rectwidth + itemgap
     }
@@ -403,7 +406,8 @@ function getCommands(pageheight, pagewidth) {
             type: 'line',
             x: cursorx + lineandinpaddinglength,
             y: cursory,
-            w: linewidth
+            w: linewidth,
+            color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
           })
         }
         rowcount--
@@ -505,7 +509,8 @@ function getCommands(pageheight, pagewidth) {
             type: 'line',
             x: cursorx + lineandinpaddinglength + sumtoindex(textwidtharr, k) + namelinewidth * k + itemgap * (2 * k + 1),
             y: cursory,
-            w: namelinewidth
+            w: namelinewidth,
+            color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
           })
         }
         rowcount--
@@ -590,7 +595,8 @@ function getCommands(pageheight, pagewidth) {
             x: basex + itemwidth * (j - 1),
             y: cursory,
             w: itemwidth,
-            h: itemwidth
+            h: itemwidth,
+            color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
           })
           count++
           if (count % 50 == 0 || count == item.characterCount) {
@@ -732,7 +738,8 @@ function getCommands(pageheight, pagewidth) {
                 content: item,
                 x: cursorx + (optionwidth + textrowgap) * k + (optionwidth - getTextWidth(item, optiontextfontsizemap[sheetconfig.meta.optionBorderType])) / 2,
                 y: cursory + (namefontsize + textrowgap) * (index + 1),
-                size: optiontextfontsizemap[sheetconfig.meta.optionBorderType]
+                size: optiontextfontsizemap[sheetconfig.meta.optionBorderType],
+                color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
               })
               if (sheetconfig.meta.optionBorderType == 'open') {
                 addItem({
@@ -740,14 +747,16 @@ function getCommands(pageheight, pagewidth) {
                   content: '[',
                   x: cursorx + (optionwidth + textrowgap) * k,
                   y: cursory + (namefontsize + textrowgap) * (index + 1),
-                  size: namefontsize
+                  size: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
                 addItem({
                   type: 'text',
                   content: ']',
                   x: cursorx + (optionwidth + textrowgap) * k + optionwidth - getTextWidth(']', namefontsize),
                   y: cursory + (namefontsize + textrowgap) * (index + 1),
-                  size: namefontsize
+                  size: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
               }
               if (sheetconfig.meta.optionBorderType == 'close') {
@@ -756,7 +765,8 @@ function getCommands(pageheight, pagewidth) {
                   x: cursorx + (optionwidth + textrowgap) * k,
                   y: cursory + (namefontsize + textrowgap) * (index + 1),
                   w: optionwidth,
-                  h: namefontsize
+                  h: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
               }
             })
@@ -775,7 +785,8 @@ function getCommands(pageheight, pagewidth) {
                 content: item,
                 x: cursorx + groupsize.namewidth + optionwidth * index + textrowgap * (index + 1) + (optionwidth - getTextWidth(item, optiontextfontsizemap[sheetconfig.meta.optionBorderType])) / 2,
                 y: cursory + (namefontsize + textrowgap) * k,
-                size: optiontextfontsizemap[sheetconfig.meta.optionBorderType]
+                size: optiontextfontsizemap[sheetconfig.meta.optionBorderType],
+                color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
               })
               if (sheetconfig.meta.optionBorderType == 'open') {
                 addItem({
@@ -783,14 +794,16 @@ function getCommands(pageheight, pagewidth) {
                   content: '[',
                   x: cursorx + groupsize.namewidth + optionwidth * index + textrowgap * (index + 1),
                   y: cursory + (namefontsize + textrowgap) * k,
-                  size: namefontsize
+                  size: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
                 addItem({
                   type: 'text',
                   content: ']',
                   x: cursorx + groupsize.namewidth + optionwidth * index + textrowgap * (index + 1) + optionwidth - getTextWidth(']', namefontsize),
                   y: cursory + (namefontsize + textrowgap) * k,
-                  size: namefontsize
+                  size: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
               }
               if (sheetconfig.meta.optionBorderType == 'close') {
@@ -799,7 +812,8 @@ function getCommands(pageheight, pagewidth) {
                   x: cursorx + groupsize.namewidth + optionwidth * index + textrowgap * (index + 1),
                   y: cursory + (namefontsize + textrowgap) * k,
                   w: optionwidth,
-                  h: namefontsize
+                  h: namefontsize,
+                  color: sheetconfig.meta.color == 'red' ? '#FF00FF' : ''
                 })
               }
             })
@@ -893,14 +907,17 @@ async function preview() {
     doc.setTextColor(color ? color : '#000000')
     doc.text(content, x, y + size)
   }
-  function setRect(x, y, w, h) {
+  function setRect(x, y, w, h, color) {
+    doc.setDrawColor(color ? color : '#000000')
     doc.rect(x + 0.5, y + 0.5, w - 1, h - 1)
   }
   function setBlock(x, y, w, h, color) {
+    doc.setDrawColor('#000000')
     doc.setFillColor(color ? color : '#000000')
     doc.rect(x, y, w, h, color ? 'FD' : 'F')
   }
-  function setLine(x, y, w) {
+  function setLine(x, y, w, color) {
+    doc.setDrawColor(color ? color : '#000000')
     doc.line(x - 0.5, y, x + w, y)
   }
   const commands = getCommands(pageheight, pagewidth)
@@ -915,13 +932,13 @@ async function preview() {
         setText(command.content, command.x, command.y, command.size, command.color)
       }
       if (command.type == 'rect') {
-        setRect(command.x, command.y, command.w, command.h)
+        setRect(command.x, command.y, command.w, command.h, command.color)
       }
       if (command.type == 'block') {
         setBlock(command.x, command.y, command.w, command.h, command.color)
       }
       if (command.type == 'line') {
-        setLine(command.x, command.y, command.w)
+        setLine(command.x, command.y, command.w, command.color)
       }
     }
   }
@@ -1060,6 +1077,13 @@ function deleteName(index, indexa) {
               <tiny-radio v-if="sheet.meta.paperType == 'a4'" :label="1">1</tiny-radio>
               <tiny-radio v-if="sheet.meta.paperType == 'a3'" :label="2">2</tiny-radio>
               <tiny-radio v-if="sheet.meta.paperType == 'a3'" :label="3">3</tiny-radio>
+            </tiny-radio-group>
+          </div>
+          <div class="sp">
+            <div class="bold-text">颜色</div>
+            <tiny-radio-group v-model="sheet.meta.color">
+              <tiny-radio label="black">黑色</tiny-radio>
+              <tiny-radio label="red">红色</tiny-radio>
             </tiny-radio-group>
           </div>
           <div class="sp">
