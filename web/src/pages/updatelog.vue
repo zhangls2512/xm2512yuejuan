@@ -2,6 +2,16 @@
 document.title = '智能阅卷系统 - 更新日志'
 const data = [
   {
+    versionNumber: '1.6.18',
+    releaseDate: '2026-12-14',
+    logs: [
+      {
+        type: 'U',
+        content: '鸿蒙App新增侧载安装包'
+      }
+    ]
+  },
+  {
     versionNumber: '1.6.17',
     releaseDate: '2026-11-30',
     logs: [
