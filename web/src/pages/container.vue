@@ -69,6 +69,9 @@ async function send() {
 function clearHistory() {
   history.value = []
 }
+function redirect(url) {
+  open(url)
+}
 </script>
 
 <template>
@@ -90,7 +93,20 @@ function clearHistory() {
           <router-link class="footer-text" to="/qrcodegeneratetool" target="_blank">二维码生成工具</router-link>
           <tiny-divider direction="vertical"></tiny-divider>
           <img src="/hmos.png" style="height:20px"></img>
-          <a class="footer-text" href="https://appgallery.huawei.com/apptest/AbN5vJgP7M2" target="_blank">鸿蒙App</a>
+          <tiny-dropdown :show-icon="false">
+            <template #default>
+              <div>鸿蒙 App</div>
+            </template>
+            <template #dropdown>
+              <tiny-dropdown-menu placement="bottom-start">
+                <tiny-dropdown-item @click="redirect('https://appgallery.huawei.com/apptest/AbN5vJgP7M2')">AppTest
+                  邀请测试</tiny-dropdown-item>
+                <tiny-dropdown-item
+                  @click="redirect('https://gitcode.com/zhangls2512/yuejuan-hmapp/releases')">侧载安装包（仅支持鸿蒙
+                  PC）</tiny-dropdown-item>
+              </tiny-dropdown-menu>
+            </template>
+          </tiny-dropdown>
         </div>
         <div class="sp">
           <div class="footer-text">Version 1.6.17</div>

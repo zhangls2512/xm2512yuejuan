@@ -26,8 +26,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "scripts": {
-    "release": "npm login && npm publish"
   }
 }
